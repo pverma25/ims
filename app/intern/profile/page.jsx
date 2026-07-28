@@ -6,19 +6,84 @@ import PercentageRing from "@/components/PercentageRing";
 export default function InternProfile() {
   const [data, setData] = useState(null);
   const [user, setUser] = useState(null);
+  const [form, setForm] = useState({
+    email: "",
+    currentPassword: "",
+    password: "",
+    confirmPassword: "",
+  });
+  const [status, setStatus] = useState(null);
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((r) => r.json())
-      .then((d) => {
-        setUser(d.user);
-        if (d.user?._id) {
-          fetch(`/api/interns/${d.user._id}`)
-            .then((r) => r.json())
-            .then(setData);
-        }
-      });
+    loadProfile();
   }, []);
+
+  async function loadProfile() {
+    const res = await fetch("/api/auth/me");
+    const result = await res.json();
+    setUser(result.user);
+
+    if (result.user?._id) {
+      const internRes = await fetch(`/api/interns/${result.user._id}`);
+      const internData = await internRes.json();
+      setData(internData);
+      setForm((prev) => ({ ...prev, email: result.user?.email || "" }));
+    }
+  }
+
+  function setField(field) {
+    return (event) =>
+      setForm((prev) => ({ ...prev, [field]: event.target.value }));
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setStatus(null);
+
+    if (!form.currentPassword.trim()) {
+      setStatus({ type: "error", message: "Current password is required." });
+      return;
+    }
+
+    if (form.password && form.password !== form.confirmPassword) {
+      setStatus({ type: "error", message: "New passwords do not match." });
+      return;
+    }
+
+    const payload = { currentPassword: form.currentPassword };
+    if (form.email && form.email !== user?.email) payload.email = form.email;
+    if (form.password) payload.password = form.password;
+
+    if (!payload.email && !payload.password) {
+      setStatus({ type: "error", message: "No changes to save." });
+      return;
+    }
+
+    const res = await fetch("/api/auth/update", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const result = await res.json();
+
+    if (!res.ok) {
+      setStatus({
+        type: "error",
+        message: result.error || "Unable to update login details.",
+      });
+      return;
+    }
+
+    setStatus({ type: "success", message: "Login details updated successfully." });
+    setForm((prev) => ({
+      ...prev,
+      currentPassword: "",
+      password: "",
+      confirmPassword: "",
+      email: result.user?.email || prev.email,
+    }));
+    await loadProfile();
+  }
 
   if (!user || !data)
     return (
@@ -108,6 +173,83 @@ export default function InternProfile() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="mt-6 glass rounded-2xl p-6">
+        <h2 className="font-display text-lg font-semibold mb-4">
+          Update login details
+        </h2>
+        <p className="text-sm text-fog-muted mb-4">
+          Change your email or password. Enter your current password to save changes.
+        </p>
+        {status?.message && (
+          <div
+            className={`mb-4 rounded-2xl px-4 py-3 text-sm ${
+              status.type === "success"
+                ? "bg-mint/10 text-mint"
+                : "bg-coral/10 text-coral"
+            }`}
+          >
+            {status.message}
+          </div>
+        )}
+        <form onSubmit={handleSubmit} className="grid gap-4">
+          <div className="grid gap-2">
+            <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog-muted">
+              Email address
+            </label>
+            <input
+              type="email"
+              value={form.email}
+              onChange={setField("email")}
+              className="input"
+              required
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog-muted">
+              New password
+            </label>
+            <input
+              type="password"
+              value={form.password}
+              onChange={setField("password")}
+              className="input"
+              placeholder="Leave blank to keep current password"
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog-muted">
+              Confirm new password
+            </label>
+            <input
+              type="password"
+              value={form.confirmPassword}
+              onChange={setField("confirmPassword")}
+              className="input"
+              placeholder="Repeat new password"
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog-muted">
+              Current password
+            </label>
+            <input
+              type="password"
+              value={form.currentPassword}
+              onChange={setField("currentPassword")}
+              className="input"
+              required
+            />
+          </div>
+
+          <button type="submit" className="btn-primary w-full">
+            Save changes
+          </button>
+        </form>
       </div>
 
       {/* Projects */}

@@ -12,6 +12,7 @@ const NAVS = {
     { href: "/admin/projects", label: "Projects", icon: "◈" },
     { href: "/admin/broadcast", label: "Broadcast", icon: "◇" },
     { href: "/admin/gate-pass", label: "Gate Pass", icon: "⊞" },
+    { href: "/admin/profile", label: "Profile", icon: "◉" },
     { href: "/admin/trouble", label: "Troubles", icon: "⚑" },
   ],
   INTERN: [
