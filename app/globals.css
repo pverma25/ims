@@ -37,6 +37,11 @@ body {
 }
 .field:focus { @apply border-peri shadow-glow; }
 
+.input {
+  @apply field;
+}
+.input:focus { @apply border-peri shadow-glow; }
+
 .btn-primary {
   @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-ink-950 transition active:scale-[.98];
   background: linear-gradient(120deg, #8b9dff, #b9c4ff);

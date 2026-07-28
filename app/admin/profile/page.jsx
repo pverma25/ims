@@ -100,7 +100,7 @@ export default function AdminProfile() {
         </p>
       </div>
 
-      <div className="mt-6 glass rounded-2xl p-6">
+      <div className="mt-6 glass rounded-[2rem] border border-white/10 p-6 shadow-[0_24px_80px_-40px_rgba(93,111,224,0.85)]">
         <h2 className="font-display text-lg font-semibold mb-4">
           Update login details
         </h2>
@@ -115,7 +115,7 @@ export default function AdminProfile() {
             {status.message}
           </div>
         )}
-        <form onSubmit={handleSubmit} className="grid gap-4">
+        <form onSubmit={handleSubmit} className="grid gap-6">
           <div className="grid gap-2">
             <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog-muted">
               Email address
@@ -129,30 +129,32 @@ export default function AdminProfile() {
             />
           </div>
 
-          <div className="grid gap-2">
-            <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog-muted">
-              New password
-            </label>
-            <input
-              type="password"
-              value={form.password}
-              onChange={setField("password")}
-              className="input"
-              placeholder="Leave blank to keep current password"
-            />
-          </div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid gap-2">
+              <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog-muted">
+                New password
+              </label>
+              <input
+                type="password"
+                value={form.password}
+                onChange={setField("password")}
+                className="input"
+                placeholder="Leave blank to keep current password"
+              />
+            </div>
 
-          <div className="grid gap-2">
-            <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog-muted">
-              Confirm new password
-            </label>
-            <input
-              type="password"
-              value={form.confirmPassword}
-              onChange={setField("confirmPassword")}
-              className="input"
-              placeholder="Repeat new password"
-            />
+            <div className="grid gap-2">
+              <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog-muted">
+                Confirm new password
+              </label>
+              <input
+                type="password"
+                value={form.confirmPassword}
+                onChange={setField("confirmPassword")}
+                className="input"
+                placeholder="Repeat new password"
+              />
+            </div>
           </div>
 
           <div className="grid gap-2">

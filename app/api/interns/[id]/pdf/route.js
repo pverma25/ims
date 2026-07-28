@@ -7,20 +7,6 @@ import { getSession } from "@/lib/auth";
 
 // GET /api/interns/:id/pdf — generates intern profile data for PDF
 export async function GET(req, { params }) {
-  const session = await getSession();
-  if (!session)
-    return NextResponse.json({ error: "Not signed in." }, { status: 401 });
-
-  const canAccess =
-    session.role === "ADMIN" ||
-    (session.role === "INTERN" && session.sub === params.id);
-
-  if (!canAccess)
-    return NextResponse.json(
-      { error: "You are not authorized to view this report." },
-      { status: 403 }
-    );
-
   try {
     await connectDB();
     const intern = await User.findById(params.id).select("-password").lean();
