@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-ink-900 text-fog font-body antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(93, 111, 224, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 110%, rgba(255, 180, 84, 0.05), transparent);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(139, 157, 255, 0.35);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #273156;
+  border-radius: 8px;
+  border: 2px solid #0a0e1e;
+}
+
+.glass {
+  background: linear-gradient(160deg, rgba(26, 34, 67, 0.72), rgba(17, 23, 49, 0.62));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(139, 157, 255, 0.16);
+}
+
+.field {
+  @apply w-full rounded-xl bg-ink-900/70 border border-ink-600 px-4 py-3 text-sm text-fog placeholder:text-fog-muted/60 outline-none transition;
+}
+.field:focus { @apply border-peri shadow-glow; }
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-ink-950 transition active:scale-[.98];
+  background: linear-gradient(120deg, #8b9dff, #b9c4ff);
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:disabled { @apply opacity-50 cursor-not-allowed; }
+
+.btn-amber {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-ink-950 transition active:scale-[.98];
+  background: linear-gradient(120deg, #ffb454, #ffd08a);
+}
+.btn-amber:hover { filter: brightness(1.06); }
+.btn-amber:disabled { @apply opacity-50 cursor-not-allowed; }
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-fog-muted border border-ink-600 transition hover:text-fog hover:border-peri/50;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid #8b9dff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
