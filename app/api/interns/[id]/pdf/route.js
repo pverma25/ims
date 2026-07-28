@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/ims/lib/mongodb";
-import User from "@/ims/lib/models/User";
-import Task from "@/ims/lib/models/Task";
-import Project from "@/ims/lib/models/Project";
-import { getSession } from "@/ims/lib/auth";
+import { connectDB } from "@/lib/mongodb";
+import User from "@/lib/models/User";
+import Task from "@/lib/models/Task";
+import Project from "@/lib/models/Project";
+import { getSession } from "@/lib/auth";
 
 // GET /api/interns/:id/pdf — generates intern profile data for PDF
 export async function GET(req, { params }) {

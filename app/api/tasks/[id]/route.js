@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/ims/lib/mongodb";
-import Task from "@/ims/lib/models/Task";
-import Submission from "@/ims/lib/models/Submission";
-import Project from "@/ims/lib/models/Project";
-import User from "@/ims/lib/models/User";
-import { getSession } from "@/ims/lib/auth";
+import { connectDB } from "@/lib/mongodb";
+import Task from "@/lib/models/Task";
+import Submission from "@/lib/models/Submission";
+import Project from "@/lib/models/Project";
+import User from "@/lib/models/User";
+import { getSession } from "@/lib/auth";
 
 // GET /api/tasks/:id
 export async function GET(req, { params }) {

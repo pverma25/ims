@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/ims/lib/mongodb";
-import Submission from "@/ims/lib/models/Submission";
-import Task from "@/ims/lib/models/Task";
-import { getSession } from "@/ims/lib/auth";
-import { sanitizeInput } from "@/ims/lib/security";
+import { connectDB } from "@/lib/mongodb";
+import Submission from "@/lib/models/Submission";
+import Task from "@/lib/models/Task";
+import { getSession } from "@/lib/auth";
+import { sanitizeInput } from "@/lib/security";
 
 // POST /api/tasks/:id/submit — intern submits work
 export async function POST(req, { params }) {

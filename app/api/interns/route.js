@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/ims/lib/mongodb";
-import User from "@/ims/lib/models/User";
-import Task from "@/ims/lib/models/Task";
-import CustomColumn from "@/ims/lib/models/CustomColumn";
-import { getSession } from "@/ims/lib/auth";
+import { connectDB } from "@/lib/mongodb";
+import User from "@/lib/models/User";
+import Task from "@/lib/models/Task";
+import CustomColumn from "@/lib/models/CustomColumn";
+import { getSession } from "@/lib/auth";
 
 // GET /api/interns — admin: list all interns with task stats
 export async function GET(req) {

@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/ims/lib/mongodb";
-import Trouble from "@/ims/lib/models/Trouble";
-import { getSession } from "@/ims/lib/auth";
-import { sanitizeInput } from "@/ims/lib/security";
-import { sendEmail } from "@/ims/lib/email";
+import { connectDB } from "@/lib/mongodb";
+import Trouble from "@/lib/models/Trouble";
+import { getSession } from "@/lib/auth";
+import { sanitizeInput } from "@/lib/security";
+import { sendEmail } from "@/lib/email";
 
 // GET /api/trouble
 export async function GET() {

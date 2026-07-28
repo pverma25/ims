@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import { connectDB } from "@/ims/lib/mongodb";
-import User from "@/ims/lib/models/User";
-import { createSession } from "@/ims/lib/auth";
-import { sanitizeInput } from "@/ims/lib/security";
+import { connectDB } from "@/lib/mongodb";
+import User from "@/lib/models/User";
+import { createSession } from "@/lib/auth";
+import { sanitizeInput } from "@/lib/security";
 
 export async function POST(req) {
   try {

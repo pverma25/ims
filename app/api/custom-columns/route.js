@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/ims/lib/mongodb";
-import CustomColumn from "@/ims/lib/models/CustomColumn";
-import { getSession } from "@/ims/lib/auth";
-import { sanitizeInput } from "@/ims/lib/security";
+import { connectDB } from "@/lib/mongodb";
+import CustomColumn from "@/lib/models/CustomColumn";
+import { getSession } from "@/lib/auth";
+import { sanitizeInput } from "@/lib/security";
 
 // GET /api/custom-columns
 export async function GET() {

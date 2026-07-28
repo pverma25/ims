@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/ims/lib/mongodb";
-import GatePass from "@/ims/lib/models/GatePass";
-import User from "@/ims/lib/models/User";
-import { getSession } from "@/ims/lib/auth";
-import { sanitizeInput } from "@/ims/lib/security";
-import { sendEmail } from "@/ims/lib/email";
+import { connectDB } from "@/lib/mongodb";
+import GatePass from "@/lib/models/GatePass";
+import User from "@/lib/models/User";
+import { getSession } from "@/lib/auth";
+import { sanitizeInput } from "@/lib/security";
+import { sendEmail } from "@/lib/email";
 
 // GET /api/gate-pass
 export async function GET() {

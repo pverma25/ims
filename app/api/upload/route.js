@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/ims/lib/auth";
-import { uploadToCloudinary } from "@/ims/lib/cloudinary";
+import { getSession } from "@/lib/auth";
+import { uploadToCloudinary } from "@/lib/cloudinary";
 
 export async function POST(req) {
   const session = await getSession();

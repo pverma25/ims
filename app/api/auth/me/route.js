@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/ims/lib/mongodb";
-import User from "@/ims/lib/models/User";
-import { getSession } from "@/ims/lib/auth";
+import { connectDB } from "@/lib/mongodb";
+import User from "@/lib/models/User";
+import { getSession } from "@/lib/auth";
 
 export async function GET() {
   const session = await getSession();
