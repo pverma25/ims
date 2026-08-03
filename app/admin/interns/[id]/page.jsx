@@ -66,7 +66,7 @@ export default function AdminInternDetail() {
     }
     // Open PDF report in new tab for printing
     const pdfUrl = `${window.location.origin}/api/interns/${id}/pdf`;
-    const message = `Hi ${intern.name}, here is your performance report from Orbit IMS: ${pdfUrl}`;
+    const message = `${pdfUrl}`;
     window.open(
       `https://wa.me/91${phone}?text=${encodeURIComponent(message)}`,
       "_blank"
